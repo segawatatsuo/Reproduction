@@ -1,0 +1,846 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f4f5f7;
+    /*背景色を少し暗く*/
+
+    padding-top: 70px;
+}
+
+/*
+        /* ヘッダー
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);//ボーダーを控えめに
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #5e6d8a;//ホバー色もシックに
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+            transition: width 0.3s ease;///* ホバーアンダーラインもシックに
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: all 0.3s ease;
+        }
+        */
+
+/* メインコンテンツ */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: flex-start;
+    /* 左寄せに変更 */
+    margin-bottom: 40px;
+}
+
+.cart-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    /* ヘッダーのグラデーションもシックに */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* カートテーブル */
+.cart-table {
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    /* 角丸を少し大きく */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* 影を控えめに */
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.cart-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th {
+    background: #f8f9fa;
+    /* 背景色をより落ち着いた薄いグレーに */
+    color: #555;
+    /* テキスト色を濃いグレーに */
+    padding: 15px 20px;
+    /* パディングを少し減らす */
+    text-align: left;
+    font-weight: 600;
+    font-size: 1rem;
+    /* フォントサイズを少し小さく */
+    border-bottom: 1px solid #e0e0e0;
+    /* 細いボーダーを追加 */
+}
+
+.cart-table td {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.cart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cart-table tr:hover {
+    background: #fbfbfc;
+    /* ホバー色をさらに控えめに */
+}
+
+.product-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.product-price {
+    font-weight: 600;
+    color: #5e6d8a;
+    /* 色をシックに */
+    font-size: 1.1rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-input {
+    width: 80px;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    /* 細いボーダー */
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.quantity-input:focus {
+    outline: none;
+    border-color: #5e6d8a;
+    /* フォーカス色をシックに */
+}
+
+.update-btn {
+    padding: 8px 16px;
+    background: #8aa6c7;
+    /* 単色で控えめに */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    /* ホバー効果をシンプルに */
+}
+
+.update-btn:hover {
+    background: #6d84a3;
+    /* ホバー色を少し暗く */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.delete-btn {
+    padding: 8px 16px;
+    background: #d66a6a;
+    /* 単色で控えめに */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    /* ホバー効果をシンプルに */
+}
+
+.delete-btn:hover {
+    background: #bd5959;
+    /* ホバー色を少し暗く */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.subtotal {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+/* 合計セクション */
+.cart-total {
+    background: white;
+    border-radius: 16px;
+    /* 角丸を少し大きく */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* 影を控えめに */
+    padding: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.cart-total h4 {
+    font-size: 1.4rem;
+    /* フォントサイズを少し小さく */
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+    /* マージンを少し小さく */
+}
+
+.total-amount {
+    font-size: 1.8rem;
+    /* フォントサイズを小さく */
+    font-weight: 700;
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    /* グラデーションをシックに */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ボタンセクション */
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.continue-shopping,
+.checkout-btn {
+    flex: 1;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.continue-shopping {
+    background: white;
+    color: #5e6d8a;
+    /* 色をシックに */
+    border: 1px solid #9fbdd8;
+    /* 細いボーダー */
+}
+
+.continue-shopping:hover {
+    background: #e7eff7;
+    /* ホバー時の背景色を控えめに */
+    color: #5e6d8a;
+    /* ホバー時のテキスト色も変更なし */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    /* グラデーションをシックに */
+    color: white;
+    box-shadow: 0 5px 15px rgba(94, 109, 138, 0.2);
+    /* 影を控えめに */
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(94, 109, 138, 0.3);
+    /* ホバー時の影を控えめに */
+}
+
+/* フッター
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #5e6d8a;
+        }
+
+        .footer-address {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .footer-contact {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+        }
+
+        .footer-copyright {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+            */
+
+/* --- フォームデザインの追加・変更 --- */
+
+.post-content {
+    background: white;
+    /*border-radius: 16px;*/
+    border-radius: 6px;
+    /*box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);*/
+    padding: 30px 40px;
+    /* パディングを調整 */
+    margin-bottom: 40px;
+}
+
+.post-content h1 {
+    font-size: 2.2rem;
+    /* h1もシックなグラデーションに */
+    font-weight: 700;
+    /*background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);*/
+    background-color: #50391a;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    text-align: left;
+    /* 左寄せ */
+}
+
+.post-table {
+    display: flex;
+    align-items: center;
+    /* 垂直方向中央揃え */
+    padding: 15px 0;
+    /* 上下のパディングを調整 */
+    border-bottom: 1px solid #f0f0f0;
+    /* 各項目間に区切り線 */
+}
+
+.post-table:last-of-type {
+    /* 最後のdlには下線なし */
+    border-bottom: none;
+}
+
+.post-table dt {
+    flex: 0 0 180px;
+    /* 見出しの幅を固定 */
+    font-weight: 600;
+    color: #555;
+    padding-right: 20px;
+    text-align: right;
+    /* 右寄せ */
+}
+
+.post-table dd {
+    flex-grow: 1;
+    display: flex;
+    /* dd内の要素をflexboxで制御 */
+    align-items: center;
+    gap: 10px;
+    /* 郵便番号検索ボタンとの間隔 */
+}
+
+.form-control {
+    width: 100%;
+    /* フル幅に */
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #8aa6c7;
+    /* シックなフォーカス色 */
+    box-shadow: 0 0 0 3px rgba(138, 166, 199, 0.2);
+    /* 控えめな影 */
+}
+
+.input-half {
+    width: 120px;
+    /* 郵便番号の幅を固定 */
+}
+
+.btn-01.small {
+    padding: 8px 15px;
+    background: #a3b8cd;
+    /* シックな青 */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+    /* テキストの折り返しを防ぐ */
+}
+
+.btn-01.small:hover {
+    background: #8aa6c7;
+    /* ホバーで少し濃く */
+}
+
+.form-select {
+    width: auto;
+    /* select要素の幅を自動調整 */
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    appearance: none;
+    /* デフォルトの矢印を非表示 */
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M9.293%2012.95l-.707.707L4.586%209.707a1%201%200%20010-1.414l.707-.707L10%2010.586l4.707-4.707.707.707-5.414%205.414z%22%2F%3E%3C%2Fsvg%3E');
+    /* カスタム矢印 */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #8aa6c7;
+    box-shadow: 0 0 0 3px rgba(138, 166, 199, 0.2);
+}
+
+.same-address-block {
+    background-color: #f8fbfc !important;
+    /* 背景色を控えめに */
+    border: 1px solid #cce0f7 !important;
+    /* ボーダー色を調整 */
+    border-radius: 12px !important;
+    /* 角丸を合わせる */
+    padding: 15px 25px !important;
+    /* パディングを調整 */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    /* 影をさらに控えめに */
+}
+
+.same-address-block dt {
+    font-weight: 600 !important;
+    /* 太字を維持しつつ調整 */
+    font-size: 1em !important;
+    /* サイズを調整 */
+    color: #4a546e !important;
+    /* 濃いめの落ち着いた色 */
+    text-align: left;
+    /* 左寄せ */
+}
+
+.same-address-block dd label {
+    font-size: 1em !important;
+    /* サイズを調整 */
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* チェックボックスとの間隔 */
+}
+
+.same-address-block input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    appearance: none;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    /* チェックボックスが縮まないように */
+}
+
+.same-address-block input[type="checkbox"]:checked {
+    background-color: #5e6d8a;
+    /* チェック時の背景色 */
+    border-color: #5e6d8a;
+    position: relative;
+}
+
+.same-address-block input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#delivery_section {
+    margin-top: 50px;
+    /* 注文者情報との間隔 */
+    padding-top: 30px;
+    /* 上部のパディング */
+    border-top: 1px solid #e0e0e0;
+    /* 区切り線 */
+}
+
+#delivery_section h1 {
+    margin-top: 0;
+    /* 上部の余白をリセット */
+}
+
+.a-button {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: #FFD814;
+    color: #0f1111;
+    cursor: pointer;
+}
+
+.a-button:hover {
+    background-color: #F7CA00;
+}
+
+.b-button {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: #dadada;
+    color: #0f1111;
+    cursor: pointer;
+}
+
+.b-button:hover {
+    background-color: #acacac;
+}
+
+
+
+.form-actions {
+    display: flex;
+    /* 横並び */
+    justify-content: center;
+    /* 中央寄せ */
+    gap: 10px;
+    /* ボタンの間隔 */
+    margin-top: 20px;
+    /* 任意：上に余白 */
+}
+
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 50px 0;
+        transition: left 0.3s ease;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .cart-header h2 {
+        font-size: 2rem;
+    }
+
+    .cart-table {
+        overflow-x: auto;
+    }
+
+    .cart-table table {
+        min-width: 600px;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+    }
+
+    .quantity-controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .social-icons {
+        gap: 20px;
+    }
+
+    /* フォームのレスポンシブ対応 */
+    .post-content {
+        padding: 20px;
+    }
+
+    .post-content h1 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .post-table {
+        flex-direction: column;
+        /* 縦並びに変更 */
+        align-items: flex-start;
+        /* 左寄せ */
+        padding: 10px 0;
+    }
+
+    .post-table dt {
+        flex: none;
+        /* 幅固定を解除 */
+        width: 100%;
+        /* フル幅に */
+        text-align: left;
+        /* 左寄せ */
+        margin-bottom: 5px;
+        /* 上下の間隔 */
+        padding-right: 0;
+    }
+
+    .post-table dd {
+        width: 100%;
+        /* フル幅に */
+        flex-wrap: wrap;
+        /* 要素が収まらない場合に折り返す */
+    }
+
+    .input-half {
+        width: 100%;
+        /* フル幅に */
+        max-width: 180px;
+        /* 最大幅を設定して、大きくなりすぎないように */
+    }
+
+    .form-select {
+        width: 100%;
+    }
+
+    .btn-01.small {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .same-address-block dt {
+        text-align: left !important;
+    }
+
+    .same-address-block dd {
+        justify-content: flex-start;
+        /* チェックボックスの配置を左寄せ */
+    }
+
+    .a-button {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+
+    .b-button {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .cart-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 15px 10px;
+        font-size: 0.9rem;
+    }
+
+    .total-amount {
+        font-size: 1.5rem;
+    }
+
+    .post-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .post-table dt,
+    .post-table dd label {
+        font-size: 0.9rem !important;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .btn-01.small {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}

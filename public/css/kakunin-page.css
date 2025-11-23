@@ -1,0 +1,741 @@
+/* 基本的なリセットと共通スタイル */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #444;
+    /* 全体のテキスト色を少し落ち着いた色に */
+    /*background: #f8f8f8;*/
+    /* 背景色をさらに明るく、落ち着いたグレーに */
+    background: #f4f5f7;
+    padding-top: 70px;
+    /* ヘッダー分のパディング */
+}
+
+/* ヘッダー */
+
+
+/* メインコンテンツ */
+.main {
+    /*padding: 40px 0; /* paddingを調整して、上下の余白を設ける */
+    margin-top: 0;
+    /* bodyのpadding-topがあるのでmainには不要 */
+    /*padding-top: 70px;*/
+    padding-top: 40px;
+    /* ここに上部の余白を追加 */
+    padding-bottom: 40px;
+}
+
+.container {
+    max-width: 960px;
+    /* 最大幅 */
+    margin: 0 auto;
+    /* 中央寄せ */
+    padding: 0 15px;
+    /* 左右の余白 */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2em;
+    /* タイトルを少し大きく */
+    margin-bottom: 40px;
+    /*color: #4a546e;*/
+    /* タイトル色を落ち着いたネイビーグレーに */
+    color: #50391a;
+    position: relative;
+    padding-bottom: 10px;
+    font-weight: 700;
+    /* より強調 */
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    /* 下線を少し長く */
+    height: 3px;
+    /*background-color: #6c7b8b;*/
+    /* 下線の色を落ち着いた青グレーに */
+    background-color: #50391a;
+    margin: 10px auto 0;
+}
+
+/* 情報カードのデザイン */
+.info-card {
+    background-color: #fff;
+    /*border-radius: 12px;*/
+    border-radius: 6px;
+    /*box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);*/
+    border: 1px solid #e5e5e5;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.card-header {
+    /*background-color: #6c7b8b;*/
+    /* ヘッダーの背景色を落ち着いた青グレーに */
+    background-color: #f8f9fa;
+    /* ヘッダーの背景色を落ち着いた青グレーに */
+    /*color: #fff;*/
+    color: #555;
+    padding: 18px 25px;
+    /* パディングを少し増やす */
+    /*border-bottom: none;*/
+    /* ボーダーは不要 */
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.3em;
+    /* フォントサイズを少し大きく */
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* グリッドレイアウト */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px 30px;
+}
+
+.grid-layout .grid-full {
+    grid-column: 1 / -1;
+}
+
+/* カートテーブル */
+.cart-table {
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    /* 角丸を少し大きく */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* 影を控えめに */
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.cart-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th {
+    background: #f8f9fa;
+    /* 背景色をより落ち着いた薄いグレーに */
+    color: #555;
+    /* テキスト色を濃いグレーに */
+    padding: 15px 20px;
+    /* パディングを少し減らす */
+    text-align: left;
+    font-weight: 600;
+    font-size: 1rem;
+    /* フォントサイズを少し小さく */
+    border-bottom: 1px solid #e0e0e0;
+    /* 細いボーダーを追加 */
+}
+
+.cart-table td {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.cart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cart-table tr:hover {
+    background: #fbfbfc;
+    /* ホバー色をさらに控えめに */
+}
+
+.product-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.product-price {
+    font-weight: 600;
+    color: #5e6d8a;
+    /* 色をシックに */
+    font-size: 1.1rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-input {
+    width: 80px;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    /* 細いボーダー */
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.quantity-input:focus {
+    outline: none;
+    border-color: #5e6d8a;
+    /* フォーカス色をシックに */
+}
+
+.update-btn {
+    padding: 8px 16px;
+    background: #8aa6c7;
+    /* 単色で控えめに */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    /* ホバー効果をシンプルに */
+}
+
+.update-btn:hover {
+    background: #6d84a3;
+    /* ホバー色を少し暗く */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.delete-btn {
+    padding: 8px 16px;
+    background: #d66a6a;
+    /* 単色で控えめに */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    /* ホバー効果をシンプルに */
+}
+
+.delete-btn:hover {
+    background: #bd5959;
+    /* ホバー色を少し暗く */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.subtotal {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+/* 合計セクション */
+.cart-total {
+    background: white;
+    border-radius: 16px;
+    /* 角丸を少し大きく */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* 影を控えめに */
+    padding: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.cart-total h4 {
+    font-size: 1.4rem;
+    /* フォントサイズを少し小さく */
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+    /* マージンを少し小さく */
+}
+
+.total-amount {
+    font-size: 1.8rem;
+    /* フォントサイズを小さく */
+    font-weight: 700;
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    /* グラデーションをシックに */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ボタンセクション */
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.continue-shopping,
+.checkout-btn {
+    flex: 1;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.continue-shopping {
+    background: white;
+    color: #5e6d8a;
+    /* 色をシックに */
+    border: 1px solid #9fbdd8;
+    /* 細いボーダー */
+}
+
+.continue-shopping:hover {
+    background: #e7eff7;
+    /* ホバー時の背景色を控えめに */
+    color: #5e6d8a;
+    /* ホバー時のテキスト色も変更なし */
+    transform: none;
+    /* ホバー時のアニメーションを削除 */
+    box-shadow: none;
+    /* ホバー時の影を削除 */
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    /* グラデーションをシックに */
+    color: white;
+    box-shadow: 0 5px 15px rgba(94, 109, 138, 0.2);
+    /* 影を控えめに */
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(94, 109, 138, 0.3);
+    /* ホバー時の影を控えめに */
+}
+
+/* テーブルのデザイン */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    /* 不要なマージンを削除 */
+    font-size: 0.95em;
+}
+
+.order-table th,
+.order-table td {
+    padding: 14px 20px;
+    /* パディングを調整 */
+    border: 1px solid #eee;
+    /* 罫線をさらに薄く */
+    text-align: left;
+}
+
+.order-table thead th {
+    background-color: #f0f4f7;
+    /* ヘッダーの背景色をより落ち着いた薄い青グレーに */
+    font-weight: 600;
+    /* 太さを調整 */
+    color: #555;
+}
+
+.order-table tbody tr:nth-child(even) {
+    background-color: #fefefe;
+    /* 偶数行の背景色をより白に近づける */
+}
+
+.order-table tfoot th,
+.order-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.order-table tfoot th,
+.order-table tfoot td {
+    font-weight: bold;
+    background-color: #e9eff2;
+    /* フッターの背景色を落ち着いた色に */
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* フォームデザイン */
+.post-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 30px 40px;
+    /* パディングを調整 */
+    margin-bottom: 40px;
+}
+
+.post-content h1 {
+    font-size: 2.2rem;
+    /* h1もシックなグラデーションに */
+    font-weight: 700;
+    background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    text-align: left;
+    /* 左寄せ */
+}
+
+.post-table {
+    display: flex;
+    align-items: center;
+    /* 垂直方向中央揃え */
+    padding: 15px 0;
+    /* 上下のパディングを調整 */
+    border-bottom: 1px solid #f0f0f0;
+    /* 各項目間に区切り線 */
+}
+
+.post-table:last-of-type {
+    border-bottom: none;
+    /* 最後のdlには下線なし */
+}
+
+.post-table dt {
+    flex: 0 0 180px;
+    /* 見出しの幅を固定 */
+    font-weight: 600;
+    color: #555;
+    padding-right: 20px;
+    text-align: right;
+    /* 右寄せ */
+}
+
+.post-table dd {
+    flex-grow: 1;
+    display: flex;
+    /* dd内の要素をflexboxで制御 */
+    align-items: center;
+    gap: 10px;
+    /* 郵便番号検索ボタンとの間隔 */
+}
+
+.form-control {
+    width: 100%;
+    /* フル幅に */
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #8aa6c7;
+    /* シックなフォーカス色 */
+    box-shadow: 0 0 0 3px rgba(138, 166, 199, 0.2);
+    /* 控えめな影 */
+}
+
+.input-half {
+    width: 120px;
+    /* 郵便番号の幅を固定 */
+}
+
+.btn-01.small {
+    padding: 8px 15px;
+    background: #a3b8cd;
+    /* シックな青 */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+    /* テキストの折り返しを防ぐ */
+}
+
+.btn-01.small:hover {
+    background: #8aa6c7;
+    /* ホバーで少し濃く */
+}
+
+.form-select {
+    width: auto;
+    /* select要素の幅を自動調整 */
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    appearance: none;
+    /* デフォルトの矢印を非表示 */
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M9.293%2012.95l-.707.707L4.586%209.707a1%201%200%20010-1.414l.707-.707L10%2010.586l4.707-4.707.707.707-5.414%205.414z%22%2F%3E%3C%2Fsvg%3E');
+    /* カスタム矢印 */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #8aa6c7;
+    box-shadow: 0 0 0 3px rgba(138, 166, 199, 0.2);
+}
+
+.same-address-block {
+    background-color: #f8fbfc !important;
+    /* 背景色を控えめに */
+    border: 1px solid #cce0f7 !important;
+    /* ボーダー色を調整 */
+    border-radius: 12px !important;
+    /* 角丸を合わせる */
+    padding: 15px 25px !important;
+    /* パディングを調整 */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    /* 影をさらに控えめに */
+}
+
+.same-address-block dt {
+    font-weight: 600 !important;
+    /* 太字を維持しつつ調整 */
+    font-size: 1em !important;
+    /* サイズを調整 */
+    color: #4a546e !important;
+    /* 濃いめの落ち着いた色 */
+    text-align: left;
+    /* 左寄せ */
+}
+
+.same-address-block dd label {
+    font-size: 1em !important;
+    /* サイズを調整 */
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* チェックボックスとの間隔 */
+}
+
+.same-address-block input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    appearance: none;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    /* チェックボックスが縮まないように */
+}
+
+.same-address-block input[type="checkbox"]:checked {
+    background-color: #5e6d8a;
+    /* チェック時の背景色 */
+    border-color: #5e6d8a;
+    position: relative;
+}
+
+.same-address-block input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#delivery_section {
+    margin-top: 50px;
+    /* 注文者情報との間隔 */
+    padding-top: 30px;
+    /* 上部のパディング */
+    border-top: 1px solid #e0e0e0;
+    /* 区切り線 */
+}
+
+#delivery_section h1 {
+    margin-top: 0;
+    /* 上部の余白をリセット */
+}
+
+/* ボタンのデザイン */
+.button-area {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    /* パディングを調整 */
+    font-size: 1.15em;
+    /* フォントサイズを少し大きく */
+    font-weight: 600;
+    /* 太さを調整 */
+    text-decoration: none;
+    border-radius: 8px;
+    /* 角丸を調整 */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    /* 影のトランジションも追加 */
+    border: none;
+}
+
+
+/* PC用：横並び */
+.button-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+a.btn_return,
+.btn_payment {
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    text-align: center;
+    vertical-align: middle;
+    text-decoration: none;
+    min-width: 180px;
+    /* PC用の幅 */
+    padding: 0.5rem 1.5rem;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: 0.5s;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a.btn_return {
+    border: 2px solid #27acd9;
+    color: #27acd9;
+}
+
+.btn_payment {
+    background-color: #FFD814;
+    border: 2px solid #FFD814;
+    color: #0f1111;
+}
+
+a.btn_return:hover {
+    color: #fff;
+    background: #27acd9;
+}
+
+.btn_payment:hover {
+    color: #0f1111;
+    background: #F7CA00;
+    border: 2px solid #F7CA00;
+}
+
+/* スマホ用：縦並び・幅固定 */
+@media (max-width: 600px) {
+    .button-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    a.btn_return,
+    .btn_payment {
+        width: 280px;
+    }
+}
+
+
+
+
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffce12 0%, #f8bd19 100%);
+    color: #0f1111;
+    margin-left: 20px;
+    box-shadow: 0 5px 15px rgba(74, 84, 110, 0.2);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ffce12 0%, #f8bd19 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 84, 110, 0.3);
+}
+
+.btn-secondary {
+    background-color: #abb6bf;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(171, 182, 191, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: #929da6;
+}
+
+.a-button {
+    display: block;
+    width: fit-content;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    /*background: linear-gradient(135deg, #5e6d8a 0%, #4a546e 100%); /* シックなグラデーション */
+    background-color: #FFD814;
+    color: #0f1111;
+    cursor: pointer;
+}
+
+.a-button:hover {
+    background-color: #F7CA00;
+}
+
+.d-inline-block {
+    background-color: #F7CA00;
+}
+
+@media (max-width: 780px) {
+    .a-button {
+        width: 100%;
+    }
+}
